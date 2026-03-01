@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='dishelper',
-    version='0.1.10',
+    version='0.1.11',
     author='reijaku',
     description="Вспомогательная библиотека для использования disnake",
     url="https://github.com/username/dishelper",

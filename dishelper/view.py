@@ -43,15 +43,16 @@ class CView(View):
         # базовые параметры для custom_id
         self.base = kwargs
 
-    def add_item(self, item: Item, *, action: str = None):
-        # Если action не передан и custom_id уже есть, оставляем как есть
+    def add_item(self, item: Item, *, action: str = None, **extra):
         if getattr(item, 'custom_id', None) and not action:
             return super().add_item(item)
 
         params = self.base.copy()
+
         if action:
             params['action'] = action
 
+        params.update(extra)
+
         item.custom_id = make_custom_id(**params)
         super().add_item(item)
-
